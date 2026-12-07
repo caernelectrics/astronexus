@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="AstroNexus is a space technology learning hub with a live spaceflight news feed, CubeSat guides, and an orbital calculator.">
+    <title>AstroNexus — Space tech, made navigable</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" data-view-link="overview" aria-label="AstroNexus home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-name">astro<span>nexus</span><small>SPACE TECHNOLOGY HUB</small></span>
+        </a>
+        <p class="nav-label">EXPLORE</p>
+        <nav class="main-nav">
+          <button class="nav-item is-active" type="button" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" type="button" data-view="news"><span class="nav-icon">◉</span>Space news<span class="nav-count" id="news-count">—</span></button>
+          <button class="nav-item" type="button" data-view="learn"><span class="nav-icon">⌘</span>Learning paths</button>
+          <button class="nav-item" type="button" data-view="tools"><span class="nav-icon">⌖</span>Mission tools</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="club-card">
+            <span class="club-orbit" aria-hidden="true">✳</span>
+            <p class="club-title">Built for curious minds</p>
+            <p>Learn together. Build thoughtfully. Share what you discover.</p>
+          </div>
+          <div class="sidebar-meta"><span class="status-dot"></span>OPEN SOURCE · ALPHA</div>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="page-crumb">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="live-pill"><i></i> COMMUNITY EDITION</span>
+            <a class="icon-link" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="Open GitHub">GH</a>
+          </div>
+        </header>
+
+        <main id="main">
+          <section class="view is-visible" id="view-overview" aria-labelledby="welcome-title">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> YOUR SPACE TECH STARTING POINT</p>
+                <h1 id="welcome-title">Explore the<br><em>space frontier.</em></h1>
+                <p class="welcome-copy">News, practical learning, and mission tools for the next generation of space builders.</p>
+                <div class="welcome-actions">
+                  <button class="button button-primary" type="button" data-view="learn">Start learning <span>↗</span></button>
+                  <button class="button button-quiet" type="button" data-view="news">Browse latest news <span>→</span></button>
+                </div>
+              </div>
+              <div class="orbit-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+                <div class="planet"><span></span></div><i class="orbit-moon"></i><i class="orbit-spark spark-one">✦</i><i class="orbit-spark spark-two">✧</i>
+                <div class="art-caption"><span>01</span><span>LOOK UP. LEARN MORE.</span></div>
+              </div>
+            </div>
+
+            <div class="section-heading">
+              <div><p class="eyebrow">A GOOD PLACE TO BEGIN</p><h2>Mission control</h2></div>
+              <span class="muted-note">A practical space-tech learning hub</span>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card stat-news">
+                <div class="card-topline"><span class="mini-icon">◉</span><span class="card-index">01 / SIGNAL</span></div>
+                <p class="stat-label">Latest coverage</p><p class="stat-value" id="stat-articles">Loading</p>
+                <p class="stat-foot">Headlines from spaceflight publishers</p>
+                <button type="button" class="text-action" data-view="news">Open news feed <span>↗</span></button>
+              </article>
+              <article class="stat-card stat-learning">
+                <div class="card-topline"><span class="mini-icon">⌘</span><span class="card-index">02 / LEARN</span></div>
+                <p class="stat-label">Learning modules</p><p class="stat-value">06 <small>foundations</small></p>
+                <p class="stat-foot">From orbits to onboard systems</p>
+                <button type="button" class="text-action" data-view="learn">Explore learning paths <span>↗</span></button>
+              </article>
+              <article class="stat-card stat-tools">
+                <div class="card-topline"><span class="mini-icon">⌖</span><span class="card-index">03 / DESIGN</span></div>
+                <p class="stat-label">Mission tools</p><p class="stat-value">01 <small>calculator</small></p>
+                <p class="stat-foot">Estimate a circular Earth orbit</p>
+                <button type="button" class="text-action" data-view="tools">Open calculator <span>↗</span></button>
+              </article>
+            </div>
+
+            <div class="lower-grid">
+              <section class="panel latest-panel" aria-labelledby="latest-heading">
+                <div class="panel-heading"><div><p class="eyebrow">IN THE LOOP</p><h2 id="latest-heading">Latest from space</h2></div><button class="small-link" type="button" data-view="news">All coverage <span>↗</span></button></div>
+                <div id="overview-news" class="compact-news" aria-live="polite"><div class="loading-line"></div><div class="loading-line short"></div></div>
+              </section>
+              <section class="panel quick-panel" aria-labelledby="quick-heading">
+                <div class="panel-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2 id="quick-heading">Pick a direction</h2></div></div>
+                <button class="quick-link" type="button" data-view="learn"><span class="quick-icon">01</span><span><b>Understand the systems</b><small>Explore the CubeSat learning path</small></span><i>↗</i></button>
+                <button class="quick-link" type="button" data-view="tools"><span class="quick-icon">02</span><span><b>Run a quick estimate</b><small>Calculate an idealized orbit</small></span><i>↗</i></button>
+                <a class="quick-link" href="https://www.nasa.gov/learning-resources/" target="_blank" rel="noreferrer"><span class="quick-icon">03</span><span><b>Keep exploring</b><small>Browse NASA learning resources</small></span><i>↗</i></a>
+              </section>
+            </div>
+            <footer class="page-footer"><span>ASTRONEXUS · A STUDENT-LED LEARNING PROJECT</span><span>Curiosity has no launch window.</span></footer>
+          </section>
+
+          <section class="view" id="view-news" aria-labelledby="news-title" hidden>
+            <div class="page-intro"><p class="eyebrow"><span class="eyebrow-line"></span> SIGNAL / SPACEFLIGHT NEWS</p><h1 id="news-title">Stay in the<br><em>space loop.</em></h1><p>Recent headlines collected by The Space Devs. Follow each link to read the full story from its publisher.</p></div>
+            <div class="feed-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="news-search" type="search" placeholder="Search headlines or publishers" autocomplete="off"><kbd>/</kbd></label><button class="button button-outline" id="refresh-news" type="button">↻ <span>Refresh feed</span></button></div>
+            <p class="feed-status" id="feed-status" role="status" aria-live="polite">Connecting to the Spaceflight News API…</p>
+            <div class="news-grid" id="news-grid" aria-live="polite"></div>
+            <p class="attribution">News data provided by <a href="https://www.spaceflightnewsapi.net/" target="_blank" rel="noreferrer">The Space Devs · Spaceflight News API</a>. Articles remain the property of their publishers.</p>
+          </section>
+
+          <section class="view" id="view-learn" aria-labelledby="learn-title" hidden>
+            <div class="page-intro"><p class="eyebrow"><span class="eyebrow-line"></span> LEARNING / SPACE SYSTEMS</p><h1 id="learn-title">Start with the<br><em>fundamentals.</em></h1><p>A guided map of the ideas behind small spacecraft. Choose a module to see its scope and suggested starting points.</p></div>
+            <div class="learning-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="module-search" type="search" placeholder="Find a topic" autocomplete="off"><kbd>/</kbd></label><div class="filter-row" role="group" aria-label="Filter learning modules"><button class="filter-chip is-selected" type="button" data-level="All">All levels</button><button class="filter-chip" type="button" data-level="Beginner">Beginner</button><button class="filter-chip" type="button" data-level="Intermediate">Intermediate</button><button class="filter-chip" type="button" data-level="Advanced">Advanced</button></div></div>
+            <div class="module-grid" id="module-grid"></div>
+            <p class="learning-note"><span>✳</span> The modules are an orientation, not a substitute for engineering review. Use primary sources and qualified supervision for real hardware decisions.</p>
+          </section>
+
+          <section class="view" id="view-tools" aria-labelledby="tools-title" hidden>
+            <div class="page-intro"><p class="eyebrow"><span class="eyebrow-line"></span> MISSION TOOLS / ORBITAL MECHANICS</p><h1 id="tools-title">Make the first<br><em>estimate.</em></h1><p>Explore the size and timing of a circular orbit around Earth with a simple two-body model.</p></div>
+            <div class="calculator-layout">
+              <section class="panel calculator-panel" aria-labelledby="calc-heading">
+                <div class="panel-heading"><div><p class="eyebrow">IDEALIZED MODEL</p><h2 id="calc-heading">Circular orbit calculator</h2></div><span class="model-tag">EARTH · 2-BODY</span></div>
+                <p class="calc-description">Enter altitude above mean Earth radius. The estimate assumes a circular orbit and excludes atmospheric drag, Earth’s oblateness, and other perturbations.</p>
+                <form id="orbit-form">
+                  <label for="altitude">Altitude above Earth <span>km</span></label>
+                  <div class="input-unit"><input id="altitude" name="altitude" type="number" min="100" max="100000" step="10" value="400" required><span>KM</span></div>
+                  <div class="range-label"><span>100 km</span><span>100,000 km</span></div>
+                  <input class="range-input" id="altitude-range" type="range" min="100" max="100000" step="100" value="400" aria-label="Adjust altitude">
+                  <button class="button button-primary calculate-button" type="submit">Calculate orbit <span>↗</span></button>
+                </form>
+              </section>
+              <section class="panel results-panel" aria-labelledby="results-heading">
+                <div class="panel-heading"><div><p class="eyebrow">ESTIMATED OUTPUT</p><h2 id="results-heading">Orbit snapshot</h2></div><span class="result-orbit">◌</span></div>
+                <div class="result-big"><span>ORBITAL SPEED</span><strong id="result-velocity">—</strong><small>km/s</small></div>
+                <div class="result-row"><span>Orbital radius</span><b id="result-radius">—</b></div>
+                <div class="result-row"><span>Orbital period</span><b id="result-period">—</b></div>
+                <div class="result-row"><span>Revolutions per day</span><b id="result-revs">—</b></div>
+                <p class="result-foot">Illustrative estimate only. Real mission design needs validated models and expert review.</p>
+              </section>
+            </div>
+            <div class="tool-resource"><span class="resource-symbol">↗</span><div><b>Go deeper: NASA Exploration and Space Communications</b><p>Explore how missions communicate with spacecraft across the solar system.</p></div><a href="https://www.nasa.gov/goddard/esc/about/" target="_blank" rel="noreferrer">Open resource</a></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <dialog id="module-dialog" class="module-dialog" aria-labelledby="dialog-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Close module details">×</button></form>
+      <p class="eyebrow" id="dialog-level"></p><h2 id="dialog-title"></h2><p id="dialog-summary"></p><h3>In this module</h3><ul id="dialog-topics"></ul><div class="dialog-resource"><span>Suggested next step</span><a id="dialog-link" href="#" target="_blank" rel="noreferrer">Open a primary resource ↗</a></div>
+    </dialog>
+  </body>
+</html>
+
